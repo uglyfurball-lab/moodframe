@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoodFrame — Подбор фильмов по настроению</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/script.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="brand">
+        <div class="logo">
+          <img
+            src="assets/images/logo.png"
+            width="70"
+            height="45"
+            alt="Логотип MoodFrame"
+          />
+        </div>
+        <div class="name">MOODFRAME</div>
+      </div>
+      <nav>
+        <a href="#search">поиск</a>
+        <a href="#onboarding">онбординг</a>
+        <a href="#footer">о нас</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="search" class="hero">
+        <h1>Что ты хочешь ощутить прямо сейчас?</h1>
+
+        <div class="search-container">
+          <form action="#" method="get">
+            <input id="mood-input" type="text" name="mood" required />
+            <div class="description">
+              введи свои желаемые состояния: бесконечный светлый день, ошметки
+              пиццы запах сырой шерсти, неловкое молчание в машине....
+            </div>
+            <button type="submit" class="btn-primary">Поиск</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="filters" class="filters-section">
+        <form class="filter-form">
+          <fieldset>
+            <label
+              ><input type="checkbox" name="vibe" value="sun" /> солнце</label
+            >
+            <label
+              ><input type="checkbox" name="vibe" value="house" /> чужой
+              дом</label
+            >
+            <label
+              ><input type="checkbox" name="vibe" value="hopecore" />
+              hopecore</label
+            >
+            <label
+              ><input type="checkbox" name="vibe" value="ritual" />
+              ритуал</label
+            >
+            <label
+              ><input type="checkbox" name="vibe" value="losercore" />
+              losercore</label
+            >
+            <label
+              ><input type="checkbox" name="vibe" value="madness" />
+              безумие</label
+            >
+            <label
+              ><input type="checkbox" name="vibe" value="aggression" />
+              агрессия</label
+            >
+            <label
+              ><input type="checkbox" name="vibe" value="road" /> дорога</label
+            >
+          </fieldset>
+        </form>
+      </section>
+
+      <section id="results" class="movies-grid">
+        <div class="cards-container">
+          <article class="movie-card">
+            <img
+              src="assets/images/midsommar.jpg"
+              alt="Постер фильма Солнцестояние"
+            />
+            <div class="card-info">
+              <h3>Солнцестояние</h3>
+              <p>2019 • Ужасы, драма</p>
+            </div>
+          </article>
+
+          <article class="movie-card">
+            <img src="assets/images/witch.jpg" alt="Постер фильма Ведьма" />
+            <div class="card-info">
+              <h3>Ведьма</h3>
+              <p>2015 • Ужасы, драма</p>
+            </div>
+          </article>
+
+          <article class="movie-card">
+            <img
+              src="assets/images/girl_interrupted.jpg"
+              alt="Постер фильма Прерванная жизнь"
+            />
+            <div class="card-info">
+              <h3>Прерванная жизнь</h3>
+              <p>1999 • Драма</p>
+            </div>
+          </article>
+        </div>
+        <div class="carousel-nav">
+          <button
+            type="button"
+            class="btn-arrow"
+            id="scroll-prev"
+            aria-label="Назад"
+          >
+            ❮
+          </button>
+          <button
+            type="button"
+            class="btn-arrow"
+            id="scroll-next"
+            aria-label="Вперёд"
+          >
+            ❯
+          </button>
+        </div>
+
+        <div class="results-controls">
+          <button type="button" class="btn-secondary">Перемешать</button>
+          <button type="button" class="btn-secondary">Сохранить</button>
+        </div>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <div class="footer-content">
+        <p>
+          MOODFRAME — это сервис, который на основе смыслового анализа подбирает
+          3-5 фильмов, чья визуальная и эмоциональная эстетика максимально точно
+          передают этот запрос.
+        </p>
+        <div class="footer-meta">
+          <div class="contacts">
+            <p>Контакты</p>
+          </div>
+          <div class="year">
+            <p>2026</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
