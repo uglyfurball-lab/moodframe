@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MoodFrame — Подбор фильмов по настроению</title>
+    <title>MoodFrame Подбор фильмов по настроению</title>
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/script.js" defer></script>
   </head>
@@ -83,35 +83,105 @@
 
       <section id="results" class="movies-grid">
         <div class="cards-container">
-          <article class="movie-card">
+          <div class="movie-card">
             <img
-              src="assets/images/midsommar.jpg"
-              alt="Постер фильма Солнцестояние"
-            />
-            <div class="card-info">
-              <h3>Солнцестояние</h3>
-              <p>2019 • Ужасы, драма</p>
+                src="assets/images/midsommar.jpg"
+                alt="Постер фильма Солнцестояние"
+              />
+            <div class="movie-card-default">
+              <div class="card-title-wrap">
+                <h3>Солнцестояние</h3>
+                <span class="year">2019</span>
+              </div>
+              <div class="imdb-rating">IMDB 7.1/10</div>
             </div>
-          </article>
+            <div class="movie-card-hover">
+              <div class="card-info-top">
+                <div class="card-title-wrap">
+                  <h3>Солнцестояние</h3>
+                  <span class="year">2019</span>
+                </div>
+                <div class="imdb-rating">IMDB 7.1/10</div>
+              </div>
+              <div class="movie-details">
+                <div class="genre">ужасы / фолк</div>
+                <div class="story">
+                  Бесконечный светлый день, от которого тошнит.
+                  Трава под босыми ногами. Цветочные венки, гниющие на солнце.
+                </div>
+                <div class="tags">
+                  Теги:hopecore, свет, жертва, ритуал, улыбка.
+                </div>
+              </div>
+            </div>
+          </div>
 
-          <article class="movie-card">
+          <div class="movie-card">
             <img src="assets/images/witch.jpg" alt="Постер фильма Ведьма" />
-            <div class="card-info">
-              <h3>Ведьма</h3>
-              <p>2015 • Ужасы, драма</p>
+            <div class="movie-card-default">
+              <div class="card-title-wrap">
+                <h3>Ведьма</h3>
+                <span class="year">2015</span>
+              </div>
+              <div class="imdb-rating">IMDB 7/10</div>
             </div>
-          </article>
+            <div class="movie-card-hover">
+              <div class="card-info-top">
+                <div class="card-title-wrap">
+                  <h3>Ведьма</h3>
+                  <span class="year">2015</span>
+                </div>
+                <div class="imdb-rating">IMDB 7/10</div>
+              </div>
+              <div class="movie-details">
+                <div class="genre">ужасы / исторический</div>
+                <div class="story">
+                  Холодный каменный пол, запах сырой шерсти и прогорклого масла,
+                  страх в горле.
+                </div>
+                <div class="tags">
+                  Теги: losercore, изгой, лес, ритуал, освобождение.
+                </div>
+              </div>
+            </div>
+          </div>
 
-          <article class="movie-card">
+          <div class="movie-card">
             <img
-              src="assets/images/girl_interrupted.jpg"
-              alt="Постер фильма Прерванная жизнь"
-            />
-            <div class="card-info">
-              <h3>Прерванная жизнь</h3>
-              <p>1999 • Драма</p>
+                src="assets/images/girl_interrupted.jpg"
+                alt="Постер фильма Прерванная жизнь"
+              />
+            <div class="movie-card-default">
+              <div class="card-title-wrap">
+                <h3>Прерванная жизнь</h3>
+                <span class="year">1999</span>
+              </div>
+              <div class="imdb-rating">IMDB 7.3/10</div>
             </div>
-          </article>
+            <div class="movie-card-hover">
+              <div class="card-info-top">
+                <div class="card-title-wrap">
+                  <h3>Прерванная жизнь</h3>
+                  <span class="year">1999</span>
+                </div>
+                <div class="imdb-rating">IMDB 7.3/10</div>
+              </div>
+              <div class="movie-details">
+                <div class="genre">драма / психология</div>
+                <div class="story">
+                  Запах казенных сигарет и лекарств. Желтые
+                  стены палаты. Рисунки ногтями на стенах.
+                </div>
+                <div class="tags">
+                  Теги: больница,
+                  безумие, свобода, рисунки, изоляция.
+                </div>
+              </div>
+            </div>
+          </div>
+              
+            
+          </div>
         </div>
         <div class="carousel-nav">
           <button
