@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "Ужин в Америке",
+    "category": "драма / инди",
+    "description": "Ошметки пиццы на полу чужой кухни, запах пота и дешевого лака для волос.",
+    "tags": ["грязь", "отбросы", "солнце", "чужой дом"],
+    "image": "assets/images/dinner_in_america.jpg",
+    "link": "https://www.youtube.com/results?search_query=Ужин%20в%20Америке%202020%20трейлер",
+    "year": 2020,
+    "imdb": "7.5/10",
+    "trailerSearch": "Ужин в Америке 2020 трейлер"
+  },
+  {
+    "id": 2,
+    "title": "Солнцестояние",
+    "category": "ужасы / фолк",
+    "description": "Бесконечный светлый день, от которого тошнит. Трава под босыми ногами. Цветочные венки, гниющие на солнце.",
+    "tags": ["hopecore", "свет", "жертва", "ритуал", "улыбка"],
+    "image": "assets/images/midsommar.jpg",
+    "link": "https://www.youtube.com/results?search_query=Midsommar%202019%20official%20trailer",
+    "year": 2019,
+    "imdb": "7.1/10",
+    "trailerSearch": "Midsommar 2019 official trailer"
+  },
+  {
+    "id": 3,
+    "title": "Ведьма",
+    "category": "ужасы / исторический",
+    "description": "Холодный каменный пол, запах сырой шерсти и прогорклого масла, страх в горле.",
+    "tags": ["losercore", "изгой", "лес", "ритуал", "освобождение"],
+    "image": "assets/images/witch.jpg",
+    "link": "https://www.youtube.com/results?search_query=The%20Witch%202015%20official%20trailer",
+    "year": 2015,
+    "imdb": "7/10",
+    "trailerSearch": "The Witch 2015 official trailer"
+  },
+  {
+    "id": 4,
+    "title": "Прерванная жизнь",
+    "category": "драма / психология",
+    "description": "Запах казенных сигарет и лекарств. Желтые стены палаты. Рисунки ногтями на стенах.",
+    "tags": ["больница", "безумие", "свобода", "рисунки", "изоляция"],
+    "image": "assets/images/girl_interrupted.jpg",
+    "link": "https://www.youtube.com/results?search_query=Girl%20Interrupted%201999%20trailer",
+    "year": 1999,
+    "imdb": "7.3/10",
+    "trailerSearch": "Girl Interrupted 1999 trailer"
+  },
+  {
+    "id": 5,
+    "title": "Я верю в единорогов",
+    "category": "инди / романтика",
+    "description": "Агрессивная краска на серой стене. Неловкое молчание в машине, все кончится плохо.",
+    "tags": ["рана", "игра", "агрессия", "машина"],
+    "image": "assets/images/unicorns.jpg",
+    "link": "https://www.youtube.com/results?search_query=I%20Believe%20in%20Unicorns%202014%20trailer",
+    "year": 2014,
+    "imdb": "6.4/10",
+    "trailerSearch": "I Believe in Unicorns 2014 trailer"
+  },
+  {
+    "id": 6,
+    "title": "Маленькая мисс Саншайн",
+    "category": "драма / комедия",
+    "description": "Запах бензина и жареных чипсов в фургоне. Семья ненавидит друг друга, но толкает машину в гору, стыд и нежность одновременно.",
+    "tags": ["hopecore", "семья", "уродство", "дорога", "танец"],
+    "image": "assets/images/miss_sunshine.jpg",
+    "link": "https://www.youtube.com/results?search_query=Little%20Miss%20Sunshine%202006%20trailer",
+    "year": 2006,
+    "imdb": "7.8/10",
+    "trailerSearch": "Little Miss Sunshine 2006 trailer"
+  }
+]
