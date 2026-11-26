@@ -1,80 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
-  const moviesData = [
-    {
-      id: 1,
-      title: "Ужин в Америке",
-      year: 2020,
-      imdb: "7.5/10",
-      genre: "драма / инди",
-      story:
-        "Ошметки пиццы на полу чужой кухни, запах пота и дешевого лака для волос.",
-      tags: ["грязь", "отбросы", "солнце", "чужой дом"],
-      poster: "assets/images/dinner_in_america.jpg",
-      trailerSearch: "Ужин в Америке 2020 трейлер",
-    },
-    {
-      id: 2,
-      title: "Солнцестояние",
-      year: 2019,
-      imdb: "7.1/10",
-      genre: "ужасы / фолк",
-      story:
-        "Бесконечный светлый день, от которого тошнит. Трава под босыми ногами. Цветочные венки, гниющие на солнце.",
-      tags: ["hopecore", "свет", "жертва", "ритуал", "улыбка"],
-      poster: "assets/images/midsommar.jpg",
-      trailerSearch: "Midsommar 2019 official trailer",
-    },
-    {
-      id: 3,
-      title: "Ведьма",
-      year: 2015,
-      imdb: "7/10",
-      genre: "ужасы / исторический",
-      story:
-        "Холодный каменный пол, запах сырой шерсти и прогорклого масла, страх в горле.",
-      tags: ["losercore", "изгой", "лес", "ритуал", "освобождение"],
-      poster: "assets/images/witch.jpg",
-      trailerSearch: "The Witch 2015 official trailer",
-    },
-    {
-      id: 4,
-      title: "Прерванная жизнь",
-      year: 1999,
-      imdb: "7.3/10",
-      genre: "драма / психология",
-      story:
-        "Запах казенных сигарет и лекарств. Желтые стены палаты. Рисунки ногтями на стенах.",
-      tags: ["больница", "безумие", "свобода", "рисунки", "изоляция"],
-      poster: "assets/images/girl_interrupted.jpg",
-      trailerSearch: "Girl Interrupted 1999 trailer",
-    },
-    {
-      id: 5,
-      title: "Я верю в единорогов",
-      year: 2014,
-      imdb: "6.4/10",
-      genre: "инди / романтика",
-      story:
-        "Агрессивная краска на серой стене. Неловкое молчание в машине, все кончится плохо.",
-      tags: ["рана", "игра", "агрессия", "машина"],
-      poster: "assets/images/unicorns.jpg",
-      trailerSearch: "I Believe in Unicorns 2014 trailer",
-    },
-    {
-      id: 6,
-      title: "Маленькая мисс Саншайн",
-      year: 2006,
-      imdb: "7.8/10",
-      genre: "драма / комедия",
-      story:
-        "Запах бензина и жареных чипсов в фургоне. Семья ненавидит друг друга, но толкает машину в гору, стыд и нежность одновременно.",
-      tags: ["hopecore", "семья", "уродство", "дорога", "танец"],
-      poster: "assets/images/miss_sunshine.jpg",
-      trailerSearch: "Little Miss Sunshine 2006 trailer",
-    },
-  ];
+  let moviesData = [];
 
   const $ = (selector, root = document) => root.querySelector(selector);
 
@@ -88,21 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const STORAGE_ONBOARDING = "moodframe_onboarding_seen";
   const STORAGE_COLLECTIONS = "moodframe_collections";
 
-  let currentFilteredMovies = [...moviesData];
+  let currentFilteredMovies = [];
   let currentModalMovie = null;
-
-  $$(".movie-card").forEach((card) => {
-    const title = $("h3", card)?.textContent.trim().toLocaleLowerCase("ru");
-    const image = $("img", card);
-
-    const movie = moviesData.find(
-      (item) => item.title.toLocaleLowerCase("ru") === title,
-    );
-
-    if (movie && image?.getAttribute("src")) {
-      movie.poster = image.getAttribute("src");
-    }
-  });
 
   const escapeHTML = (value) =>
     String(value).replace(
@@ -296,7 +210,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const ranked = moviesData.map((movie) => {
       const searchable = normalizeText(
-        [movie.title, movie.genre, movie.story, ...movie.tags].join(" "),
+        [movie.title, movie.category, movie.description, ...movie.tags].join(
+          " ",
+        ),
       );
 
       let score = 0;
@@ -354,7 +270,7 @@ document.addEventListener("DOMContentLoaded", () => {
       card.setAttribute("aria-label", `Подробнее о фильме «${movie.title}»`);
 
       card.innerHTML = `
-        <img src="${escapeHTML(movie.poster)}" alt="Кадр или постер фильма «${escapeHTML(movie.title)}»" loading="lazy">
+        <img src="${escapeHTML(movie.image)}" alt="Кадр или постер фильма «${escapeHTML(movie.title)}»" loading="lazy">
         <div class="movie-card-default">
           <div class="card-title-wrap">
             <h3>${escapeHTML(movie.title)}</h3>
@@ -371,8 +287,8 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="imdb-rating">IMDB ${escapeHTML(movie.imdb)}</div>
           </div>
           <div class="movie-details">
-            <div class="genre">${escapeHTML(movie.genre)}</div>
-            <div class="story">${escapeHTML(movie.story)}</div>
+            <div class="genre">${escapeHTML(movie.category)}</div>
+            <div class="story">${escapeHTML(movie.description)}</div>
             <div class="tags">Теги: ${movie.tags.map(escapeHTML).join(", ")}.</div>
           </div>
         </div>`;
@@ -478,7 +394,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <section class="mf-modal-card" role="dialog" aria-modal="true" aria-labelledby="movie-modal-title">
         <button class="btn-close-modal" type="button" aria-label="Закрыть">&times;</button>
 
-        <img src="${escapeHTML(movie.poster)}" alt=""
+        <img src="${escapeHTML(movie.image)}" alt=""
           style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;margin-bottom:16px">
 
         <h2 class="save-modal-title" id="movie-modal-title">
@@ -487,11 +403,11 @@ document.addEventListener("DOMContentLoaded", () => {
         </h2>
 
         <p class="save-modal-subtitle">
-          ${escapeHTML(movie.genre)} · IMDb ${escapeHTML(movie.imdb)}
+          ${escapeHTML(movie.category)} · IMDb ${escapeHTML(movie.imdb)}
         </p>
 
         <p style="margin:16px 0;line-height:1.5">
-          ${escapeHTML(movie.story)}
+          ${escapeHTML(movie.description)}
         </p>
 
         <p style="font-size:14px;margin-bottom:18px">
@@ -1007,13 +923,55 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  setupSearchAndFilterUI();
+  async function loadMovies() {
+    if (!cardsContainer) return;
 
-  renderCards(currentFilteredMovies);
+    cardsContainer.innerHTML =
+      '<p class="loading-message">Загружаем фильмы...</p>';
+
+    try {
+      const response = await fetch("data/data.json");
+      if (!response.ok) {
+        throw new Error(`Ошибка HTTP: ${response.status}`);
+      }
+
+      const data = await response.json();
+      if (!Array.isArray(data) || data.length < 6) {
+        throw new Error(
+          "В data/data.json должен находиться массив минимум из 6 фильмов.",
+        );
+      }
+
+      moviesData = data.map((item) => ({
+        ...item,
+        // Дополнительные поля сохраняют совместимость с существующими карточками и модальным окном.
+        year: item.year ?? "",
+        imdb: item.imdb ?? "—",
+        genre: item.category,
+        story: item.description,
+        poster: item.image,
+        trailerSearch: item.trailerSearch || item.title,
+        tags: Array.isArray(item.tags) ? item.tags : [],
+      }));
+
+      currentFilteredMovies = [...moviesData];
+      renderCards(currentFilteredMovies);
+    } catch (error) {
+      console.error("Не удалось загрузить каталог фильмов:", error);
+      cardsContainer.innerHTML = `
+        <p class="empty-results-msg">
+          Не удалось загрузить фильмы. Проверьте файл data/data.json и запустите сайт через Live Server.
+        </p>`;
+    }
+  }
+
+  setupSearchAndFilterUI();
 
   setupCarousel();
 
   setupResultButtons();
 
   createOnboardingStories();
+
+  loadMovies();
 });
