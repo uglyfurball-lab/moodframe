@@ -6,7 +6,9 @@ MoodFrame - это сервис, который на основе смыслов
 
 Figma: https://www.figma.com/design/EjJcpndFe9Ouuzg8JgFH4j/%D0%A1%D0%B2%D1%8F%D1%82%D0%B5%D0%BD%D0%BA%D0%BE_DM?node-id=9-212&t=rWFCW3IWsBjGjejq-1
 
+Сайт: https://moodframe.neocities.org
+
 Интерактивные функции:
 навигация по якорям, шапка закреплена сверху, hover-эффекты, скролл-снап (shift + колесико мышки), чекбокс, форма поиска.
 Последнее обновление:
-27/10/26
+26/10/26
