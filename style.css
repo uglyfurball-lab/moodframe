@@ -1105,3 +1105,76 @@ footer {
 .mf-overlay {
   overflow-x: hidden;
 }
+
+/* Исправления после переноса каталога в data/data.json */
+.filters-section.is-hidden {
+  display: none !important;
+}
+.movies-grid {
+  display: block;
+  min-height: 460px;
+  position: relative;
+}
+.cards-container {
+  min-height: 400px;
+  align-items: stretch;
+}
+.movie-card {
+  display: block;
+  min-height: 400px;
+}
+.movie-card img {
+  min-height: 400px;
+}
+.loading-message {
+  flex: 0 0 100%;
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--text-muted);
+  font-size: 22px;
+}
+.empty-results-msg {
+  flex: 0 0 100%;
+}
+.search-input-row {
+  position: relative;
+}
+.tags-popover {
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+}
+@media (max-width: 600px) {
+  .movies-grid {
+    min-height: 360px;
+  }
+  .cards-container {
+    min-height: 300px;
+  }
+  .movie-card,
+  .movie-card img {
+    min-height: 300px;
+  }
+}
+
+/* На мобильных оставляем только иконки навигации, без текстовых подписей */
+@media (max-width: 600px) {
+  header nav a {
+    font-size: 0 !important;
+    line-height: 0 !important;
+    color: transparent !important;
+    text-indent: -9999px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin: 0;
+  }
+
+  header nav a::before,
+  header nav a::after {
+    content: none !important;
+    display: none !important;
+  }
+}
